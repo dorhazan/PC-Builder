@@ -75,10 +75,10 @@ export type Strings = {
 
 const en: Strings = {
   appName: "TechFinder",
-  heroTitle: "Build the right PC",
-  heroAccent: "for what you do",
+  heroTitle: "Build the right",
+  heroAccent: "tech for what you do",
   heroDescription:
-    "Tell us your use case and your budget. We'll recommend a balanced, compatible build with current 2026 parts and explain every choice.",
+    "PC build or camera kit — pick a category, tell us your use case and budget. We'll recommend a balanced, compatible setup with current 2026 parts and explain every choice.",
   step1: "What will you use it for?",
   step1Hint: "Multi-select supported",
   step2: "What's your budget?",
@@ -142,10 +142,10 @@ const en: Strings = {
 
 const he: Strings = {
   appName: "TechFinder",
-  heroTitle: "תבנה את ה-PC הנכון",
-  heroAccent: "למה שאתה עושה",
+  heroTitle: "תבנה את הטק",
+  heroAccent: "הנכון למה שאתה עושה",
   heroDescription:
-    "תגיד לנו מה השימוש ומה התקציב, ונמליץ על בילד מאוזן ותואם עם רכיבים עדכניים מ-2026 - עם הסבר על כל בחירה.",
+    "מחשב או מצלמה - בחר קטגוריה, ספר לנו מה השימוש ומה התקציב. נמליץ על ערכה מאוזנת ותואמת עם רכיבים עדכניים מ-2026, עם הסבר על כל בחירה.",
   step1: "למה תשתמש במחשב?",
   step1Hint: "אפשר לבחור כמה",
   step2: "מה התקציב?",
@@ -209,10 +209,10 @@ const he: Strings = {
 
 const es: Strings = {
   appName: "TechFinder",
-  heroTitle: "Arma la PC correcta",
-  heroAccent: "para lo que haces",
+  heroTitle: "Arma el equipo",
+  heroAccent: "tecnológico que necesitas",
   heroDescription:
-    "Dinos tu caso de uso y tu presupuesto. Recomendaremos una build balanceada y compatible con piezas de 2026, explicando cada elección.",
+    "PC o cámara — elige una categoría, cuéntanos tu uso y presupuesto. Recomendaremos una build balanceada y compatible con piezas de 2026, explicando cada elección.",
   step1: "¿Para qué la vas a usar?",
   step1Hint: "Selección múltiple permitida",
   step2: "¿Cuál es tu presupuesto?",
@@ -276,10 +276,10 @@ const es: Strings = {
 
 const ru: Strings = {
   appName: "TechFinder",
-  heroTitle: "Соберите правильный ПК",
-  heroAccent: "для ваших задач",
+  heroTitle: "Соберите технику",
+  heroAccent: "под ваши задачи",
   heroDescription:
-    "Расскажите про задачи и бюджет. Мы порекомендуем сбалансированную и совместимую сборку из актуальных компонентов 2026 года и объясним каждый выбор.",
+    "ПК или камера — выберите категорию, расскажите про задачи и бюджет. Мы порекомендуем сбалансированный и совместимый комплект из актуальных компонентов 2026 года и объясним каждый выбор.",
   step1: "Для чего вам ПК?",
   step1Hint: "Можно выбрать несколько",
   step2: "Какой у вас бюджет?",
@@ -343,10 +343,10 @@ const ru: Strings = {
 
 const fr: Strings = {
   appName: "TechFinder",
-  heroTitle: "Construisez le bon PC",
-  heroAccent: "pour ce que vous faites",
+  heroTitle: "Construisez la tech",
+  heroAccent: "qu'il vous faut",
   heroDescription:
-    "Dites-nous votre cas d'usage et votre budget. Nous recommanderons une configuration équilibrée et compatible avec des pièces de 2026, en expliquant chaque choix.",
+    "PC ou appareil photo — choisissez une catégorie, dites-nous votre usage et votre budget. Nous recommanderons une configuration équilibrée et compatible avec des pièces de 2026, en expliquant chaque choix.",
   step1: "À quoi va-t-il servir ?",
   step1Hint: "Sélection multiple possible",
   step2: "Quel est votre budget ?",
@@ -410,10 +410,10 @@ const fr: Strings = {
 
 const ar: Strings = {
   appName: "TechFinder",
-  heroTitle: "ابنِ الحاسوب المناسب",
-  heroAccent: "لاحتياجاتك",
+  heroTitle: "ابنِ التقنية",
+  heroAccent: "المناسبة لاحتياجاتك",
   heroDescription:
-    "أخبرنا عن استخدامك وميزانيتك. سنوصي بتجميعة متوازنة ومتوافقة من قطع 2026 مع شرح كل اختيار.",
+    "حاسوب أو كاميرا — اختر فئة، أخبرنا عن استخدامك وميزانيتك. سنوصي بتجميعة متوازنة ومتوافقة من قطع 2026 مع شرح كل اختيار.",
   step1: "فيم ستستخدمه؟",
   step1Hint: "اختيار متعدد مدعوم",
   step2: "ما ميزانيتك؟",
