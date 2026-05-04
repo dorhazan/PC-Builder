@@ -1,4 +1,5 @@
 import type { UseCase } from "@/types/pc";
+import type { CameraUseCase, CameraGearType } from "@/types/camera";
 
 export type Language = "en" | "he" | "es" | "ru" | "fr" | "ar";
 
@@ -61,6 +62,15 @@ export type Strings = {
     enthusiast: string;
   };
   footer: string;
+  category: { pc: string; camera: string };
+  cameraUseCases: { [K in CameraUseCase]: { label: string; description: string } };
+  gearLabels: { [K in CameraGearType]: string };
+  buildKit: string;
+  rebuildKit: string;
+  recommendedKit: string;
+  cameraTiers: { entry: string; mid: string; high: string; pro: string };
+  cameraStep1: string;
+  cameraStep2: string;
 };
 
 const en: Strings = {
@@ -112,6 +122,22 @@ const en: Strings = {
   },
   tiers: { entry: "Entry", mid: "Mid", high: "High", enthusiast: "Enthusiast" },
   footer: "Built with Next.js 16, TypeScript, Tailwind, and shadcn/ui. Parts data is curated mid-2026; prices are approximate.",
+  category: { pc: "PC", camera: "Camera" },
+  cameraUseCases: {
+    beginner: { label: "Beginner", description: "Just starting out — learning composition and basic settings" },
+    travel: { label: "Travel", description: "Light kit for trips, walks, street and landscapes" },
+    portrait: { label: "Portrait", description: "People-focused, shallow depth of field, subject separation" },
+    sports: { label: "Sports & Wildlife", description: "Fast action, long reach, accurate AF tracking" },
+    video: { label: "Video / Vlog", description: "4K+ video, fast cards, smooth AF, codec quality" },
+    professional: { label: "Professional", description: "Paid work — weddings, events, commercial" },
+  },
+  gearLabels: { body: "Camera body", lens: "Lens", memoryCard: "Memory card", tripod: "Tripod", bag: "Bag", battery: "Battery" },
+  buildKit: "Build my kit",
+  rebuildKit: "Re-build kit",
+  recommendedKit: "Recommended kit",
+  cameraTiers: { entry: "Entry", mid: "Mid", high: "High", pro: "Pro" },
+  cameraStep1: "What kind of photography?",
+  cameraStep2: "What's your budget?",
 };
 
 const he: Strings = {
@@ -163,6 +189,22 @@ const he: Strings = {
   },
   tiers: { entry: "התחלתי", mid: "אמצעי", high: "גבוה", enthusiast: "אנתוזיאסט" },
   footer: "בנוי עם Next.js 16, TypeScript, Tailwind, ו-shadcn/ui. נתוני רכיבים אמצע-2026; המחירים משוערים.",
+  category: { pc: "מחשב", camera: "מצלמה" },
+  cameraUseCases: {
+    beginner: { label: "צלם מתחיל", description: "מתחיל להכיר - הרכבה, הגדרות בסיסיות" },
+    travel: { label: "טיולים", description: "ערכה קלה לטיולים, רחוב ונופים" },
+    portrait: { label: "פורטרטים", description: "צילום אנשים, רקע מטושטש, הפרדת נושא" },
+    sports: { label: "ספורט וטבע", description: "פעולה מהירה, פוקל ארוך, עקיבה מדויקת" },
+    video: { label: "וידאו / ולוג", description: "וידאו 4K+, כרטיסים מהירים, AF חלק" },
+    professional: { label: "מקצועי", description: "עבודה בתשלום — חתונות, אירועים, מסחרי" },
+  },
+  gearLabels: { body: "גוף מצלמה", lens: "עדשה", memoryCard: "כרטיס זיכרון", tripod: "חצובה", bag: "תיק", battery: "סוללה" },
+  buildKit: "הרכב לי ערכה",
+  rebuildKit: "הרכב מחדש",
+  recommendedKit: "ערכה מומלצת",
+  cameraTiers: { entry: "התחלתי", mid: "אמצעי", high: "גבוה", pro: "מקצועי" },
+  cameraStep1: "איזה סוג צילום?",
+  cameraStep2: "מה התקציב?",
 };
 
 const es: Strings = {
@@ -214,6 +256,22 @@ const es: Strings = {
   },
   tiers: { entry: "Entrada", mid: "Medio", high: "Alto", enthusiast: "Entusiasta" },
   footer: "Construido con Next.js 16, TypeScript, Tailwind y shadcn/ui.",
+  category: { pc: "PC", camera: "Cámara" },
+  cameraUseCases: {
+    beginner: { label: "Principiante", description: "Empezando — composición y ajustes básicos" },
+    travel: { label: "Viajes", description: "Kit ligero para viajes, calles y paisajes" },
+    portrait: { label: "Retratos", description: "Personas, fondo difuminado" },
+    sports: { label: "Deportes y fauna", description: "Acción rápida, alcance largo, AF preciso" },
+    video: { label: "Video / Vlog", description: "Video 4K+, tarjetas rápidas, AF suave" },
+    professional: { label: "Profesional", description: "Trabajo pagado — bodas, eventos" },
+  },
+  gearLabels: { body: "Cuerpo", lens: "Lente", memoryCard: "Tarjeta", tripod: "Trípode", bag: "Bolso", battery: "Batería" },
+  buildKit: "Armar mi kit",
+  rebuildKit: "Re-armar kit",
+  recommendedKit: "Kit recomendado",
+  cameraTiers: { entry: "Entrada", mid: "Medio", high: "Alto", pro: "Pro" },
+  cameraStep1: "¿Qué tipo de fotografía?",
+  cameraStep2: "¿Cuál es tu presupuesto?",
 };
 
 const ru: Strings = {
@@ -265,6 +323,22 @@ const ru: Strings = {
   },
   tiers: { entry: "Базовый", mid: "Средний", high: "Высокий", enthusiast: "Энтузиаст" },
   footer: "Создано на Next.js 16, TypeScript, Tailwind и shadcn/ui.",
+  category: { pc: "ПК", camera: "Камера" },
+  cameraUseCases: {
+    beginner: { label: "Начинающий", description: "Только начинаю — учусь композиции" },
+    travel: { label: "Путешествия", description: "Лёгкий комплект для поездок и пейзажей" },
+    portrait: { label: "Портрет", description: "Люди, размытый фон, разделение объектов" },
+    sports: { label: "Спорт и природа", description: "Быстрое действие, длинный фокус, точный AF" },
+    video: { label: "Видео / Влог", description: "Видео 4K+, быстрые карты, плавный AF" },
+    professional: { label: "Профессионал", description: "Оплачиваемая работа — свадьбы, события" },
+  },
+  gearLabels: { body: "Корпус", lens: "Объектив", memoryCard: "Карта памяти", tripod: "Штатив", bag: "Сумка", battery: "Батарея" },
+  buildKit: "Собрать комплект",
+  rebuildKit: "Пересобрать",
+  recommendedKit: "Рекомендованный комплект",
+  cameraTiers: { entry: "Начальный", mid: "Средний", high: "Высокий", pro: "Про" },
+  cameraStep1: "Какой тип съёмки?",
+  cameraStep2: "Какой у вас бюджет?",
 };
 
 const fr: Strings = {
@@ -316,6 +390,22 @@ const fr: Strings = {
   },
   tiers: { entry: "Entrée", mid: "Milieu", high: "Haut", enthusiast: "Passionné" },
   footer: "Construit avec Next.js 16, TypeScript, Tailwind et shadcn/ui.",
+  category: { pc: "PC", camera: "Appareil photo" },
+  cameraUseCases: {
+    beginner: { label: "Débutant", description: "Je commence — composition, réglages de base" },
+    travel: { label: "Voyage", description: "Kit léger pour voyages, rue, paysages" },
+    portrait: { label: "Portrait", description: "Personnes, faible profondeur de champ" },
+    sports: { label: "Sport et faune", description: "Action rapide, longue focale, AF précis" },
+    video: { label: "Vidéo / Vlog", description: "Vidéo 4K+, cartes rapides, AF fluide" },
+    professional: { label: "Professionnel", description: "Travail payé — mariages, événements" },
+  },
+  gearLabels: { body: "Boîtier", lens: "Objectif", memoryCard: "Carte mémoire", tripod: "Trépied", bag: "Sac", battery: "Batterie" },
+  buildKit: "Construire mon kit",
+  rebuildKit: "Reconstruire",
+  recommendedKit: "Kit recommandé",
+  cameraTiers: { entry: "Entrée", mid: "Milieu", high: "Haut", pro: "Pro" },
+  cameraStep1: "Quel type de photo ?",
+  cameraStep2: "Quel est votre budget ?",
 };
 
 const ar: Strings = {
@@ -367,6 +457,22 @@ const ar: Strings = {
   },
   tiers: { entry: "مبتدئ", mid: "متوسط", high: "متقدم", enthusiast: "احترافي" },
   footer: "مبني بـ Next.js 16, TypeScript, Tailwind, shadcn/ui.",
+  category: { pc: "حاسوب", camera: "كاميرا" },
+  cameraUseCases: {
+    beginner: { label: "مبتدئ", description: "بداية الطريق — تكوين وإعدادات أساسية" },
+    travel: { label: "سفر", description: "معدات خفيفة للسفر والمناظر" },
+    portrait: { label: "بورتريه", description: "أشخاص، خلفية ضبابية" },
+    sports: { label: "رياضة وحياة برية", description: "حركة سريعة، تركيز دقيق" },
+    video: { label: "فيديو / فلوغ", description: "فيديو 4K+، بطاقات سريعة" },
+    professional: { label: "احترافي", description: "عمل مدفوع — أعراس، فعاليات" },
+  },
+  gearLabels: { body: "الجسم", lens: "العدسة", memoryCard: "بطاقة الذاكرة", tripod: "الحامل الثلاثي", bag: "الحقيبة", battery: "البطارية" },
+  buildKit: "ركب معداتي",
+  rebuildKit: "إعادة التركيب",
+  recommendedKit: "المعدات الموصى بها",
+  cameraTiers: { entry: "مبتدئ", mid: "متوسط", high: "متقدم", pro: "احترافي" },
+  cameraStep1: "أي نوع تصوير؟",
+  cameraStep2: "ما ميزانيتك؟",
 };
 
 export const STRINGS: Record<Language, Strings> = { en, he, es, ru, fr, ar };

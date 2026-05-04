@@ -1,4 +1,4 @@
-import { PCBuilderApp } from "@/components/pc-builder/PCBuilderApp";
+import { BuilderRoot } from "@/components/pc-builder/BuilderRoot";
 import { Hero } from "@/components/Hero";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -9,7 +9,7 @@ export default function Home() {
       <Header />
       <main className="mx-auto max-w-5xl px-4 sm:px-6 py-10 sm:py-16">
         <Hero />
-        <PCBuilderApp />
+        <BuilderRoot />
         <Footer />
       </main>
     </div>
