@@ -45,6 +45,14 @@ export type Strings = {
   shipsToIL: string;
   tier: string;
   budget: string;
+  getThisBuild: string;
+  copyBuild: string;
+  copied: string;
+  emailBuild: string;
+  whatsappAction: string;
+  shareBuild: string;
+  contactRetailer: string;
+  retailerNote: string;
   useCases: { [K in UseCase]: { label: string; description: string } };
   tiers: {
     entry: string;
@@ -85,6 +93,14 @@ const en: Strings = {
   shipsToIL: "ships to IL",
   tier: "tier",
   budget: "Budget",
+  getThisBuild: "Get this build",
+  copyBuild: "Copy build",
+  copied: "Copied!",
+  emailBuild: "Email",
+  whatsappAction: "WhatsApp",
+  shareBuild: "Share",
+  contactRetailer: "Or contact a retailer with your build:",
+  retailerNote: "We'll copy the build to your clipboard so you can paste it into their contact form.",
   useCases: {
     "gaming-1080p": { label: "Gaming 1080p", description: "Esports and most AAA titles at high settings, 60-144 FPS" },
     "gaming-1440p": { label: "Gaming 1440p", description: "AAA titles at high settings, ray tracing on demanding games" },
@@ -128,6 +144,14 @@ const he: Strings = {
   shipsToIL: "משלוח לישראל",
   tier: "רמה",
   budget: "תקציב",
+  getThisBuild: "להזמין את הבילד הזה",
+  copyBuild: "העתק מפרט",
+  copied: "הועתק!",
+  emailBuild: "מייל",
+  whatsappAction: "וואטסאפ",
+  shareBuild: "שתף",
+  contactRetailer: "או צור קשר עם חנות עם המפרט המלא:",
+  retailerNote: "המפרט יועתק ללוח כדי שתוכל להדביק בטופס יצירת קשר שלהם.",
   useCases: {
     "gaming-1080p": { label: "גיימינג 1080p", description: "אספורט ורוב כותרי AAA בהגדרות גבוהות, 60-144 FPS" },
     "gaming-1440p": { label: "גיימינג 1440p", description: "כותרי AAA בהגדרות גבוהות, ריי-טרייסינג במשחקים תובעניים" },
@@ -171,6 +195,14 @@ const es: Strings = {
   shipsToIL: "envía a IL",
   tier: "nivel",
   budget: "Presupuesto",
+  getThisBuild: "Obtener esta build",
+  copyBuild: "Copiar build",
+  copied: "¡Copiado!",
+  emailBuild: "Email",
+  whatsappAction: "WhatsApp",
+  shareBuild: "Compartir",
+  contactRetailer: "O contacta a una tienda con tu build:",
+  retailerNote: "Copiaremos la build al portapapeles para que la pegues en su formulario.",
   useCases: {
     "gaming-1080p": { label: "Gaming 1080p", description: "Esports y la mayoría de títulos AAA a 60-144 FPS" },
     "gaming-1440p": { label: "Gaming 1440p", description: "AAA en alto, ray tracing en juegos exigentes" },
@@ -214,6 +246,14 @@ const ru: Strings = {
   shipsToIL: "доставка в IL",
   tier: "уровень",
   budget: "Бюджет",
+  getThisBuild: "Заказать сборку",
+  copyBuild: "Копировать",
+  copied: "Скопировано!",
+  emailBuild: "Email",
+  whatsappAction: "WhatsApp",
+  shareBuild: "Поделиться",
+  contactRetailer: "Или свяжитесь с магазином:",
+  retailerNote: "Сборка будет скопирована в буфер обмена.",
   useCases: {
     "gaming-1080p": { label: "Игры 1080p", description: "Киберспорт и AAA на высоких, 60-144 FPS" },
     "gaming-1440p": { label: "Игры 1440p", description: "AAA на высоких с трассировкой лучей" },
@@ -257,6 +297,14 @@ const fr: Strings = {
   shipsToIL: "livre en IL",
   tier: "niveau",
   budget: "Budget",
+  getThisBuild: "Obtenir cette config",
+  copyBuild: "Copier",
+  copied: "Copié !",
+  emailBuild: "Email",
+  whatsappAction: "WhatsApp",
+  shareBuild: "Partager",
+  contactRetailer: "Ou contactez un revendeur :",
+  retailerNote: "La config sera copiée dans votre presse-papiers.",
   useCases: {
     "gaming-1080p": { label: "Jeux 1080p", description: "Esport et titres AAA en haut, 60-144 FPS" },
     "gaming-1440p": { label: "Jeux 1440p", description: "AAA en haut, ray tracing" },
@@ -300,6 +348,14 @@ const ar: Strings = {
   shipsToIL: "يشحن إلى IL",
   tier: "مستوى",
   budget: "الميزانية",
+  getThisBuild: "احصل على هذه التجميعة",
+  copyBuild: "نسخ التجميعة",
+  copied: "تم النسخ!",
+  emailBuild: "بريد",
+  whatsappAction: "واتساب",
+  shareBuild: "مشاركة",
+  contactRetailer: "أو تواصل مع متجر:",
+  retailerNote: "سننسخ التجميعة إلى الحافظة لتلصقها في نموذج التواصل.",
   useCases: {
     "gaming-1080p": { label: "ألعاب 1080p", description: "الألعاب التنافسية وألعاب AAA بإعدادات عالية" },
     "gaming-1440p": { label: "ألعاب 1440p", description: "AAA بإعدادات عالية مع تتبع الأشعة" },

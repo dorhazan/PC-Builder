@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { ComponentRow } from "./ComponentRow";
+import { OrderActions } from "./OrderActions";
 import type { Recommendation } from "@/types/pc";
 import { COMPONENT_TYPES } from "@/types/pc";
 import { useI18n } from "@/lib/i18n/context";
@@ -53,6 +54,8 @@ export function BuildResults({ rec }: { rec: Recommendation }) {
           </div>
         </div>
       </Card>
+
+      <OrderActions rec={rec} />
 
       <Separator />
 

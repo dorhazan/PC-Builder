@@ -12,8 +12,6 @@ import {
   Tv,
   type LucideIcon,
 } from "lucide-react";
-import { VendorChips } from "./VendorChips";
-
 const ICONS: Record<PCComponent["type"], LucideIcon> = {
   cpu: Cpu,
   gpu: Tv,
@@ -72,8 +70,6 @@ export function ComponentRow({ component }: { component: PCComponent }) {
                 </span>
               ))}
           </div>
-
-          <VendorChips query={`${component.brand} ${component.name}`} />
         </div>
 
         <div className="shrink-0 text-end">

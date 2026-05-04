@@ -8,6 +8,43 @@ export type Vendor = {
   searchUrl: (query: string) => string;
 };
 
+export type IsraeliRetailer = {
+  id: string;
+  name: string;
+  contactUrl: string;
+  whatsapp?: string;
+  email?: string;
+};
+
+export const IL_RETAILERS: IsraeliRetailer[] = [
+  {
+    id: "tms",
+    name: "TMS",
+    contactUrl: "https://www.tms.co.il/contact-us",
+    whatsapp: "972547593245",
+  },
+  {
+    id: "ksp",
+    name: "KSP",
+    contactUrl: "https://ksp.co.il/web/help",
+  },
+  {
+    id: "ivory",
+    name: "Ivory",
+    contactUrl: "https://www.ivory.co.il/contact.php",
+  },
+  {
+    id: "bug",
+    name: "Bug",
+    contactUrl: "https://www.bug.co.il/contactus",
+  },
+  {
+    id: "plonter",
+    name: "Plonter",
+    contactUrl: "https://plonter.co.il/info_b.php",
+  },
+];
+
 export const VENDORS: Vendor[] = [
   // Israel-based (default for Israeli users)
   {
