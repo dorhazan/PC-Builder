@@ -1,0 +1,121 @@
+"use client";
+
+import { Card } from "@/components/ui/card";
+import type { LaptopUseCase } from "@/types/laptop";
+import { useI18n } from "@/lib/i18n/context";
+import {
+  Gamepad2,
+  Palette,
+  Code2,
+  Briefcase,
+  GraduationCap,
+  Plane,
+  Check,
+  type LucideIcon,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+
+const ICONS: Record<LaptopUseCase, LucideIcon> = {
+  gaming: Gamepad2,
+  creative: Palette,
+  programming: Code2,
+  office: Briefcase,
+  student: GraduationCap,
+  ultraportable: Plane,
+};
+
+const ORDER: LaptopUseCase[] = [
+  "gaming",
+  "creative",
+  "programming",
+  "office",
+  "student",
+  "ultraportable",
+];
+
+type Props = {
+  values: LaptopUseCase[];
+  onChange: (v: LaptopUseCase[]) => void;
+};
+
+export function LaptopUseCasePicker({ values, onChange }: Props) {
+  const { t } = useI18n();
+  const toggle = (uc: LaptopUseCase) => {
+    if (values.includes(uc)) onChange(values.filter((v) => v !== uc));
+    else onChange([...values, uc]);
+  };
+
+  return (
+    <div className="space-y-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+        {ORDER.map((uc) => {
+          const Icon = ICONS[uc];
+          const label = t.laptopUseCases[uc];
+          const active = values.includes(uc);
+          return (
+            <button
+              key={uc}
+              type="button"
+              onClick={() => toggle(uc)}
+              aria-pressed={active}
+              className={cn(
+                "group relative text-start transition-all rounded-xl",
+                active ? "scale-[1.02]" : "hover:scale-[1.01]",
+              )}
+            >
+              <Card
+                className={cn(
+                  "relative h-full p-4 border-2 transition-all overflow-hidden",
+                  active
+                    ? "border-cyan-500 bg-cyan-500/5 shadow-md shadow-cyan-500/10"
+                    : "border-border hover:border-cyan-500/50",
+                )}
+              >
+                {active && (
+                  <span className="absolute top-2 end-2 grid place-items-center size-5 rounded-full bg-cyan-500 text-white">
+                    <Check className="size-3" />
+                  </span>
+                )}
+                <div className="flex items-start gap-3">
+                  <div
+                    className={cn(
+                      "shrink-0 rounded-lg p-2 transition-colors",
+                      active
+                        ? "bg-cyan-500 text-white"
+                        : "bg-muted text-muted-foreground group-hover:bg-cyan-500/10 group-hover:text-cyan-500",
+                    )}
+                  >
+                    <Icon className="size-5" />
+                  </div>
+                  <div className="min-w-0 flex-1 pe-4">
+                    <div className="font-semibold text-sm leading-tight">{label.label}</div>
+                    <div className="text-xs text-muted-foreground mt-1 line-clamp-2 leading-snug">
+                      {label.description}
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="flex items-center justify-between gap-3 text-xs">
+        <div className="text-muted-foreground">
+          {values.length === 0 && t.multiHint}
+          {values.length === 1 && t.oneSelected}
+          {values.length > 1 && t.manySelected(values.length)}
+        </div>
+        {values.length > 0 && (
+          <button
+            type="button"
+            onClick={() => onChange([])}
+            className="text-muted-foreground hover:text-foreground underline-offset-2 hover:underline"
+          >
+            {t.clear}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}

@@ -1,5 +1,6 @@
 import type { UseCase } from "@/types/pc";
 import type { CameraUseCase, CameraGearType } from "@/types/camera";
+import type { LaptopUseCase } from "@/types/laptop";
 
 export type Language = "en" | "he" | "es" | "ru" | "fr" | "ar";
 
@@ -62,7 +63,7 @@ export type Strings = {
     enthusiast: string;
   };
   footer: string;
-  category: { pc: string; camera: string };
+  category: { pc: string; laptop: string; camera: string };
   cameraUseCases: { [K in CameraUseCase]: { label: string; description: string } };
   gearLabels: { [K in CameraGearType]: string };
   buildKit: string;
@@ -71,6 +72,14 @@ export type Strings = {
   cameraTiers: { entry: string; mid: string; high: string; pro: string };
   cameraStep1: string;
   cameraStep2: string;
+  laptopUseCases: { [K in LaptopUseCase]: { label: string; description: string } };
+  laptopTiers: { budget: string; mid: string; high: string; pro: string };
+  laptopStep1: string;
+  laptopStep2: string;
+  findLaptop: string;
+  refindLaptop: string;
+  recommendedLaptop: string;
+  matchScore: string;
 };
 
 const en: Strings = {
@@ -122,7 +131,7 @@ const en: Strings = {
   },
   tiers: { entry: "Entry", mid: "Mid", high: "High", enthusiast: "Enthusiast" },
   footer: "Built with Next.js 16, TypeScript, Tailwind, and shadcn/ui. Parts data is curated mid-2026; prices are approximate.",
-  category: { pc: "PC", camera: "Camera" },
+  category: { pc: "PC", laptop: "Laptop", camera: "Camera" },
   cameraUseCases: {
     beginner: { label: "Beginner", description: "Just starting out — learning composition and basic settings" },
     travel: { label: "Travel", description: "Light kit for trips, walks, street and landscapes" },
@@ -138,6 +147,21 @@ const en: Strings = {
   cameraTiers: { entry: "Entry", mid: "Mid", high: "High", pro: "Pro" },
   cameraStep1: "What kind of photography?",
   cameraStep2: "What's your budget?",
+  laptopUseCases: {
+    gaming: { label: "Gaming", description: "AAA titles, esports, dedicated GPU, high-refresh screen" },
+    creative: { label: "Creative", description: "Video editing, photo, color-accurate screen" },
+    programming: { label: "Programming", description: "Lots of RAM, great keyboard, long battery" },
+    office: { label: "Office", description: "Docs, meetings, productivity, all-day battery" },
+    student: { label: "Student", description: "Affordable, light, lasts a school day" },
+    ultraportable: { label: "Ultraportable", description: "Sub-1.3kg, travel-first, ultra battery life" },
+  },
+  laptopTiers: { budget: "Budget", mid: "Mid", high: "High", pro: "Pro" },
+  laptopStep1: "What will you use it for?",
+  laptopStep2: "What's your budget?",
+  findLaptop: "Find my laptop",
+  refindLaptop: "Re-find",
+  recommendedLaptop: "Recommended laptop",
+  matchScore: "Match",
 };
 
 const he: Strings = {
@@ -189,7 +213,7 @@ const he: Strings = {
   },
   tiers: { entry: "התחלתי", mid: "אמצעי", high: "גבוה", enthusiast: "אנתוזיאסט" },
   footer: "בנוי עם Next.js 16, TypeScript, Tailwind, ו-shadcn/ui. נתוני רכיבים אמצע-2026; המחירים משוערים.",
-  category: { pc: "מחשב", camera: "מצלמה" },
+  category: { pc: "מחשב נייח", laptop: "מחשב נייד", camera: "מצלמה" },
   cameraUseCases: {
     beginner: { label: "צלם מתחיל", description: "מתחיל להכיר - הרכבה, הגדרות בסיסיות" },
     travel: { label: "טיולים", description: "ערכה קלה לטיולים, רחוב ונופים" },
@@ -205,6 +229,21 @@ const he: Strings = {
   cameraTiers: { entry: "התחלתי", mid: "אמצעי", high: "גבוה", pro: "מקצועי" },
   cameraStep1: "איזה סוג צילום?",
   cameraStep2: "מה התקציב?",
+  laptopUseCases: {
+    gaming: { label: "גיימינג", description: "כותרי AAA, אספורט, GPU ייעודי, מסך מהיר" },
+    creative: { label: "יצירתי", description: "עריכת וידאו, צילום, מסך מדויק בצבעים" },
+    programming: { label: "תכנות", description: "הרבה RAM, מקלדת טובה, סוללה ארוכה" },
+    office: { label: "משרדי", description: "מסמכים, פגישות, סוללה ליום עבודה שלם" },
+    student: { label: "סטודנט", description: "במחיר טוב, קל, מחזיק יום לימודים" },
+    ultraportable: { label: "סופר-נייד", description: "פחות מ-1.3 ק״ג, סוללה ארוכה במיוחד" },
+  },
+  laptopTiers: { budget: "חסכוני", mid: "אמצעי", high: "גבוה", pro: "מקצועי" },
+  laptopStep1: "למה תשתמש בו?",
+  laptopStep2: "מה התקציב?",
+  findLaptop: "מצא לי לפטופ",
+  refindLaptop: "חפש מחדש",
+  recommendedLaptop: "לפטופ מומלץ",
+  matchScore: "התאמה",
 };
 
 const es: Strings = {
@@ -256,7 +295,7 @@ const es: Strings = {
   },
   tiers: { entry: "Entrada", mid: "Medio", high: "Alto", enthusiast: "Entusiasta" },
   footer: "Construido con Next.js 16, TypeScript, Tailwind y shadcn/ui.",
-  category: { pc: "PC", camera: "Cámara" },
+  category: { pc: "PC", laptop: "Portátil", camera: "Cámara" },
   cameraUseCases: {
     beginner: { label: "Principiante", description: "Empezando — composición y ajustes básicos" },
     travel: { label: "Viajes", description: "Kit ligero para viajes, calles y paisajes" },
@@ -272,6 +311,21 @@ const es: Strings = {
   cameraTiers: { entry: "Entrada", mid: "Medio", high: "Alto", pro: "Pro" },
   cameraStep1: "¿Qué tipo de fotografía?",
   cameraStep2: "¿Cuál es tu presupuesto?",
+  laptopUseCases: {
+    gaming: { label: "Gaming", description: "AAA, esports, GPU dedicada, pantalla rápida" },
+    creative: { label: "Creativo", description: "Edición de video y foto, pantalla calibrada" },
+    programming: { label: "Programación", description: "Mucha RAM, buen teclado, larga batería" },
+    office: { label: "Oficina", description: "Documentos, reuniones, batería todo el día" },
+    student: { label: "Estudiante", description: "Económico, ligero, dura un día de clases" },
+    ultraportable: { label: "Ultraligero", description: "Menos de 1.3kg, batería extendida" },
+  },
+  laptopTiers: { budget: "Económico", mid: "Medio", high: "Alto", pro: "Pro" },
+  laptopStep1: "¿Para qué lo usarás?",
+  laptopStep2: "¿Cuál es tu presupuesto?",
+  findLaptop: "Encontrar laptop",
+  refindLaptop: "Volver a buscar",
+  recommendedLaptop: "Laptop recomendada",
+  matchScore: "Coincidencia",
 };
 
 const ru: Strings = {
@@ -323,7 +377,7 @@ const ru: Strings = {
   },
   tiers: { entry: "Базовый", mid: "Средний", high: "Высокий", enthusiast: "Энтузиаст" },
   footer: "Создано на Next.js 16, TypeScript, Tailwind и shadcn/ui.",
-  category: { pc: "ПК", camera: "Камера" },
+  category: { pc: "ПК", laptop: "Ноутбук", camera: "Камера" },
   cameraUseCases: {
     beginner: { label: "Начинающий", description: "Только начинаю — учусь композиции" },
     travel: { label: "Путешествия", description: "Лёгкий комплект для поездок и пейзажей" },
@@ -339,6 +393,21 @@ const ru: Strings = {
   cameraTiers: { entry: "Начальный", mid: "Средний", high: "Высокий", pro: "Про" },
   cameraStep1: "Какой тип съёмки?",
   cameraStep2: "Какой у вас бюджет?",
+  laptopUseCases: {
+    gaming: { label: "Игры", description: "AAA-игры, киберспорт, GPU, быстрый экран" },
+    creative: { label: "Креатив", description: "Монтаж видео, фото, точный экран" },
+    programming: { label: "Программирование", description: "Много RAM, хорошая клавиатура, батарея" },
+    office: { label: "Офис", description: "Документы, встречи, батарея на весь день" },
+    student: { label: "Студент", description: "Доступный, лёгкий, на день учёбы" },
+    ultraportable: { label: "Ультрапортативный", description: "Меньше 1.3 кг, долгая батарея" },
+  },
+  laptopTiers: { budget: "Бюджетный", mid: "Средний", high: "Высокий", pro: "Про" },
+  laptopStep1: "Для чего вам ноутбук?",
+  laptopStep2: "Какой у вас бюджет?",
+  findLaptop: "Найти ноутбук",
+  refindLaptop: "Повторить",
+  recommendedLaptop: "Рекомендованный ноутбук",
+  matchScore: "Совпадение",
 };
 
 const fr: Strings = {
@@ -390,7 +459,7 @@ const fr: Strings = {
   },
   tiers: { entry: "Entrée", mid: "Milieu", high: "Haut", enthusiast: "Passionné" },
   footer: "Construit avec Next.js 16, TypeScript, Tailwind et shadcn/ui.",
-  category: { pc: "PC", camera: "Appareil photo" },
+  category: { pc: "PC", laptop: "Portable", camera: "Appareil photo" },
   cameraUseCases: {
     beginner: { label: "Débutant", description: "Je commence — composition, réglages de base" },
     travel: { label: "Voyage", description: "Kit léger pour voyages, rue, paysages" },
@@ -406,6 +475,21 @@ const fr: Strings = {
   cameraTiers: { entry: "Entrée", mid: "Milieu", high: "Haut", pro: "Pro" },
   cameraStep1: "Quel type de photo ?",
   cameraStep2: "Quel est votre budget ?",
+  laptopUseCases: {
+    gaming: { label: "Jeux", description: "AAA, esport, GPU dédié, écran rapide" },
+    creative: { label: "Créatif", description: "Montage vidéo/photo, écran calibré" },
+    programming: { label: "Programmation", description: "Beaucoup de RAM, bon clavier, batterie" },
+    office: { label: "Bureautique", description: "Documents, réunions, batterie longue" },
+    student: { label: "Étudiant", description: "Abordable, léger, tient une journée" },
+    ultraportable: { label: "Ultraportable", description: "Moins de 1.3 kg, batterie étendue" },
+  },
+  laptopTiers: { budget: "Budget", mid: "Milieu", high: "Haut", pro: "Pro" },
+  laptopStep1: "À quoi va-t-il servir ?",
+  laptopStep2: "Quel est votre budget ?",
+  findLaptop: "Trouver mon portable",
+  refindLaptop: "Re-chercher",
+  recommendedLaptop: "Portable recommandé",
+  matchScore: "Correspondance",
 };
 
 const ar: Strings = {
@@ -457,7 +541,7 @@ const ar: Strings = {
   },
   tiers: { entry: "مبتدئ", mid: "متوسط", high: "متقدم", enthusiast: "احترافي" },
   footer: "مبني بـ Next.js 16, TypeScript, Tailwind, shadcn/ui.",
-  category: { pc: "حاسوب", camera: "كاميرا" },
+  category: { pc: "حاسوب", laptop: "حاسوب محمول", camera: "كاميرا" },
   cameraUseCases: {
     beginner: { label: "مبتدئ", description: "بداية الطريق — تكوين وإعدادات أساسية" },
     travel: { label: "سفر", description: "معدات خفيفة للسفر والمناظر" },
@@ -473,6 +557,21 @@ const ar: Strings = {
   cameraTiers: { entry: "مبتدئ", mid: "متوسط", high: "متقدم", pro: "احترافي" },
   cameraStep1: "أي نوع تصوير؟",
   cameraStep2: "ما ميزانيتك؟",
+  laptopUseCases: {
+    gaming: { label: "ألعاب", description: "ألعاب AAA, GPU مخصص, شاشة سريعة" },
+    creative: { label: "إبداعي", description: "تحرير فيديو/صور, شاشة دقيقة" },
+    programming: { label: "برمجة", description: "ذاكرة كبيرة, لوحة مفاتيح جيدة" },
+    office: { label: "مكتبي", description: "مستندات, اجتماعات, بطارية طويلة" },
+    student: { label: "طالب", description: "اقتصادي, خفيف, يوم دراسي كامل" },
+    ultraportable: { label: "محمول للغاية", description: "أقل من 1.3 كغ, بطارية ممتدة" },
+  },
+  laptopTiers: { budget: "اقتصادي", mid: "متوسط", high: "متقدم", pro: "احترافي" },
+  laptopStep1: "لأي استخدام؟",
+  laptopStep2: "ما ميزانيتك؟",
+  findLaptop: "ابحث عن حاسوب محمول",
+  refindLaptop: "بحث مجدد",
+  recommendedLaptop: "حاسوب محمول موصى به",
+  matchScore: "التطابق",
 };
 
 export const STRINGS: Record<Language, Strings> = { en, he, es, ru, fr, ar };

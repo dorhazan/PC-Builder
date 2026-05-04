@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CategorySwitcher, type Category } from "./CategorySwitcher";
 import { PCBuilderApp } from "./PCBuilderApp";
+import { LaptopBuilderApp } from "./LaptopBuilderApp";
 import { CameraBuilderApp } from "./CameraBuilderApp";
 
 export function BuilderRoot() {
@@ -13,7 +14,9 @@ export function BuilderRoot() {
       <div className="flex justify-center">
         <CategorySwitcher value={category} onChange={setCategory} />
       </div>
-      {category === "pc" ? <PCBuilderApp /> : <CameraBuilderApp />}
+      {category === "pc" && <PCBuilderApp />}
+      {category === "laptop" && <LaptopBuilderApp />}
+      {category === "camera" && <CameraBuilderApp />}
     </div>
   );
 }
