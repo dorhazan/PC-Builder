@@ -1,13 +1,17 @@
+"use client";
+
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { ComponentRow } from "./ComponentRow";
 import type { Recommendation } from "@/types/pc";
-import { COMPONENT_TYPES, USE_CASE_LABELS } from "@/types/pc";
+import { COMPONENT_TYPES } from "@/types/pc";
+import { useI18n } from "@/lib/i18n/context";
 import { CheckCircle2, ShieldCheck } from "lucide-react";
 
 export function BuildResults({ rec }: { rec: Recommendation }) {
-  const useCaseLabels = rec.useCases.map((uc) => USE_CASE_LABELS[uc].en);
+  const { t } = useI18n();
+  const useCaseLabels = rec.useCases.map((uc) => t.useCases[uc].label);
 
   return (
     <div className="space-y-6">
@@ -16,32 +20,32 @@ export function BuildResults({ rec }: { rec: Recommendation }) {
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-3 flex-wrap">
               <Badge className="bg-orange-500 hover:bg-orange-500 text-white">
-                <CheckCircle2 className="size-3 mr-1" />
-                Your build
+                <CheckCircle2 className="size-3 me-1" />
+                {t.yourBuild}
               </Badge>
               {useCaseLabels.map((label) => (
                 <Badge key={label} variant="outline">
                   {label}
                 </Badge>
               ))}
-              <Badge variant="outline" className="capitalize">
-                {rec.budgetTier} tier
+              <Badge variant="outline">
+                {t.tiers[rec.budgetTier]} {t.tier}
               </Badge>
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-              Recommended PC
+              {t.recommendedPC}
             </h2>
             <p className="text-sm text-muted-foreground mt-3 max-w-2xl leading-relaxed">
               {rec.rationale}
             </p>
             <div className="mt-4 flex items-center gap-2 text-xs text-emerald-600 dark:text-emerald-400">
               <ShieldCheck className="size-4" />
-              <span>All parts are compatible — verified by the recommender</span>
+              <span>{t.compatible}</span>
             </div>
           </div>
-          <div className="text-right">
+          <div className="text-end">
             <div className="text-xs text-muted-foreground uppercase tracking-wider">
-              Total
+              {t.total}
             </div>
             <div className="text-3xl sm:text-4xl font-bold tabular-nums">
               ₪{rec.totalPrice.toLocaleString("en-US")}
@@ -55,9 +59,9 @@ export function BuildResults({ rec }: { rec: Recommendation }) {
       <div className="space-y-3">
         <div className="flex items-baseline justify-between">
           <h3 className="text-sm uppercase tracking-wider font-semibold text-muted-foreground">
-            Parts ({COMPONENT_TYPES.length})
+            {t.parts} ({COMPONENT_TYPES.length})
           </h3>
-          <span className="text-xs text-muted-foreground">Hover for details</span>
+          <span className="text-xs text-muted-foreground">{t.hoverDetails}</span>
         </div>
         <div className="space-y-2">
           {COMPONENT_TYPES.map((type) => (

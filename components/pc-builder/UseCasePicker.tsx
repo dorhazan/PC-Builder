@@ -1,7 +1,8 @@
 "use client";
 
 import { Card } from "@/components/ui/card";
-import { USE_CASE_LABELS, type UseCase } from "@/types/pc";
+import { type UseCase } from "@/types/pc";
+import { useI18n } from "@/lib/i18n/context";
 import {
   Gamepad2,
   Film,
@@ -39,6 +40,7 @@ type Props = {
 };
 
 export function UseCasePicker({ values, onChange }: Props) {
+  const { t } = useI18n();
   const toggle = (uc: UseCase) => {
     if (values.includes(uc)) {
       onChange(values.filter((v) => v !== uc));
@@ -52,7 +54,7 @@ export function UseCasePicker({ values, onChange }: Props) {
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
         {ORDER.map((uc) => {
           const Icon = ICONS[uc];
-          const label = USE_CASE_LABELS[uc];
+          const label = t.useCases[uc];
           const active = values.includes(uc);
           return (
             <button
@@ -61,7 +63,7 @@ export function UseCasePicker({ values, onChange }: Props) {
               onClick={() => toggle(uc)}
               aria-pressed={active}
               className={cn(
-                "group relative text-left transition-all rounded-xl",
+                "group relative text-start transition-all rounded-xl",
                 active ? "scale-[1.02]" : "hover:scale-[1.01]",
               )}
             >
@@ -74,7 +76,7 @@ export function UseCasePicker({ values, onChange }: Props) {
                 )}
               >
                 {active && (
-                  <span className="absolute top-2 right-2 grid place-items-center size-5 rounded-full bg-orange-500 text-white">
+                  <span className="absolute top-2 end-2 grid place-items-center size-5 rounded-full bg-orange-500 text-white">
                     <Check className="size-3" />
                   </span>
                 )}
@@ -89,8 +91,8 @@ export function UseCasePicker({ values, onChange }: Props) {
                   >
                     <Icon className="size-5" />
                   </div>
-                  <div className="min-w-0 flex-1 pr-4">
-                    <div className="font-semibold text-sm leading-tight">{label.en}</div>
+                  <div className="min-w-0 flex-1 pe-4">
+                    <div className="font-semibold text-sm leading-tight">{label.label}</div>
                     <div className="text-xs text-muted-foreground mt-1 line-clamp-2 leading-snug">
                       {label.description}
                     </div>
@@ -104,14 +106,9 @@ export function UseCasePicker({ values, onChange }: Props) {
 
       <div className="flex items-center justify-between gap-3 text-xs">
         <div className="text-muted-foreground">
-          {values.length === 0 && "Pick at least one. You can pick multiple."}
-          {values.length === 1 && "1 use case selected. You can add more."}
-          {values.length > 1 && (
-            <span>
-              <span className="font-semibold text-foreground">{values.length}</span> use
-              cases selected — build will handle all of them
-            </span>
-          )}
+          {values.length === 0 && t.multiHint}
+          {values.length === 1 && t.oneSelected}
+          {values.length > 1 && t.manySelected(values.length)}
         </div>
         {values.length > 0 && (
           <button
@@ -119,7 +116,7 @@ export function UseCasePicker({ values, onChange }: Props) {
             onClick={() => onChange([])}
             className="text-muted-foreground hover:text-foreground transition-colors underline-offset-2 hover:underline"
           >
-            Clear
+            {t.clear}
           </button>
         )}
       </div>

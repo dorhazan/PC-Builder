@@ -4,6 +4,7 @@ import { Slider } from "@/components/ui/slider";
 import { Badge } from "@/components/ui/badge";
 import { tierFromBudget } from "@/lib/recommender";
 import { BUDGET_TIER_RANGES, type BudgetTier } from "@/types/pc";
+import { useI18n } from "@/lib/i18n/context";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -18,8 +19,8 @@ const STEP = 250;
 const TIER_ORDER: BudgetTier[] = ["entry", "mid", "high", "enthusiast"];
 
 export function BudgetSlider({ value, onChange }: Props) {
+  const { t } = useI18n();
   const tier = tierFromBudget(value);
-  const tierRange = BUDGET_TIER_RANGES[tier];
   const tierColor: Record<BudgetTier, string> = {
     entry: "border-emerald-500/40 text-emerald-600 dark:text-emerald-400",
     mid: "border-sky-500/40 text-sky-600 dark:text-sky-400",
@@ -34,12 +35,10 @@ export function BudgetSlider({ value, onChange }: Props) {
           <div className="text-3xl sm:text-4xl font-bold tabular-nums tracking-tight">
             ₪{value.toLocaleString("en-US")}
           </div>
-          <div className="text-xs text-muted-foreground mt-1">
-            Approximate Israeli market prices
-          </div>
+          <div className="text-xs text-muted-foreground mt-1">{t.approxPrices}</div>
         </div>
         <Badge variant="outline" className={cn("text-xs uppercase tracking-wider", tierColor[tier])}>
-          {tierRange.label} tier
+          {t.tiers[tier]} {t.tier}
         </Badge>
       </div>
 
@@ -56,12 +55,12 @@ export function BudgetSlider({ value, onChange }: Props) {
       />
 
       <div className="grid grid-cols-4 gap-1 text-[10px] sm:text-xs">
-        {TIER_ORDER.map((t) => {
-          const range = BUDGET_TIER_RANGES[t];
-          const active = t === tier;
+        {TIER_ORDER.map((tk) => {
+          const range = BUDGET_TIER_RANGES[tk];
+          const active = tk === tier;
           return (
             <button
-              key={t}
+              key={tk}
               type="button"
               onClick={() => onChange(Math.round((range.min + range.max) / 2 / 250) * 250)}
               className={cn(
@@ -71,7 +70,7 @@ export function BudgetSlider({ value, onChange }: Props) {
                   : "text-muted-foreground hover:bg-muted",
               )}
             >
-              <div className="capitalize font-medium">{range.label}</div>
+              <div className="font-medium">{t.tiers[tk]}</div>
               <div className="tabular-nums opacity-70">
                 ₪{range.min.toLocaleString()}+
               </div>

@@ -7,10 +7,12 @@ import { UseCasePicker } from "./UseCasePicker";
 import { BudgetSlider } from "./BudgetSlider";
 import { BuildResults } from "./BuildResults";
 import { recommend } from "@/lib/recommender";
+import { useI18n } from "@/lib/i18n/context";
 import type { UseCase } from "@/types/pc";
 import { Wand2, RotateCcw, ArrowDown } from "lucide-react";
 
 export function PCBuilderApp() {
+  const { t } = useI18n();
   const [useCases, setUseCases] = useState<UseCase[]>([]);
   const [budget, setBudget] = useState(8000);
   const [submitted, setSubmitted] = useState(false);
@@ -45,12 +47,10 @@ export function PCBuilderApp() {
               <span className="flex size-7 items-center justify-center rounded-full bg-orange-500 text-white text-sm font-bold">
                 1
               </span>
-              <h2 className="text-lg sm:text-xl font-semibold">
-                What will you use it for?
-              </h2>
+              <h2 className="text-lg sm:text-xl font-semibold">{t.step1}</h2>
             </div>
             <span className="text-xs text-muted-foreground hidden sm:inline">
-              Multi-select supported
+              {t.step1Hint}
             </span>
           </div>
           <UseCasePicker values={useCases} onChange={setUseCases} />
@@ -61,9 +61,7 @@ export function PCBuilderApp() {
             <span className="flex size-7 items-center justify-center rounded-full bg-orange-500 text-white text-sm font-bold">
               2
             </span>
-            <h2 className="text-lg sm:text-xl font-semibold">
-              What&apos;s your budget?
-            </h2>
+            <h2 className="text-lg sm:text-xl font-semibold">{t.step2}</h2>
           </div>
           <BudgetSlider value={budget} onChange={setBudget} />
         </section>
@@ -75,21 +73,21 @@ export function PCBuilderApp() {
             disabled={!canSubmit}
             className="bg-orange-500 hover:bg-orange-600 text-white shadow-lg shadow-orange-500/20 disabled:shadow-none flex-1 sm:flex-initial"
           >
-            <Wand2 className="size-4 mr-2" />
-            {submitted ? "Re-build" : "Build my PC"}
-            {!submitted && canSubmit && <ArrowDown className="size-4 ml-2 animate-bounce" />}
+            <Wand2 className="size-4 me-2" />
+            {submitted ? t.rebuild : t.build}
+            {!submitted && canSubmit && <ArrowDown className="size-4 ms-2 animate-bounce" />}
           </Button>
 
           {submitted && (
             <Button variant="outline" size="lg" onClick={reset}>
-              <RotateCcw className="size-4 mr-2" />
-              Start over
+              <RotateCcw className="size-4 me-2" />
+              {t.startOver}
             </Button>
           )}
 
           {!canSubmit && (
             <span className="text-xs text-muted-foreground self-center">
-              Pick at least one use case to continue
+              {t.pickAtLeast}
             </span>
           )}
         </div>
