@@ -40,7 +40,7 @@ export function ComponentRow({ component }: { component: PCComponent }) {
   return (
     <Card className="p-4 hover:bg-muted/30 transition-colors">
       <div className="flex items-start gap-4">
-        <div className="shrink-0 rounded-lg bg-orange-500/10 text-orange-600 dark:text-orange-400 p-2.5">
+        <div className="shrink-0 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 p-2.5">
           <Icon className="size-5" />
         </div>
 

@@ -44,7 +44,7 @@ export function CameraBuilderApp() {
         <section className="space-y-3">
           <div className="flex items-center justify-between gap-3 flex-wrap">
             <div className="flex items-center gap-3">
-              <span className="flex size-7 items-center justify-center rounded-full bg-orange-500 text-white text-sm font-bold">
+              <span className="flex size-7 items-center justify-center rounded-full bg-cyan-500 text-white text-sm font-bold">
                 1
               </span>
               <h2 className="text-lg sm:text-xl font-semibold">{t.cameraStep1}</h2>
@@ -58,7 +58,7 @@ export function CameraBuilderApp() {
 
         <section className="space-y-4">
           <div className="flex items-center gap-3">
-            <span className="flex size-7 items-center justify-center rounded-full bg-orange-500 text-white text-sm font-bold">
+            <span className="flex size-7 items-center justify-center rounded-full bg-cyan-500 text-white text-sm font-bold">
               2
             </span>
             <h2 className="text-lg sm:text-xl font-semibold">{t.cameraStep2}</h2>
@@ -71,7 +71,7 @@ export function CameraBuilderApp() {
             size="lg"
             onClick={() => setSubmitted(true)}
             disabled={!canSubmit}
-            className="bg-orange-500 hover:bg-orange-600 text-white shadow-lg shadow-orange-500/20 disabled:shadow-none flex-1 sm:flex-initial"
+            className="bg-cyan-500 hover:bg-cyan-600 text-white shadow-lg shadow-cyan-500/20 disabled:shadow-none flex-1 sm:flex-initial"
           >
             <Wand2 className="size-4 me-2" />
             {submitted ? t.rebuildKit : t.buildKit}

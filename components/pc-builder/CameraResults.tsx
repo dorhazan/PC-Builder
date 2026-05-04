@@ -17,11 +17,11 @@ export function CameraResults({ rec }: { rec: CameraRecommendation }) {
 
   return (
     <div className="space-y-6">
-      <Card className="p-6 sm:p-8 bg-gradient-to-br from-orange-500/10 via-amber-500/5 to-transparent border-orange-500/20">
+      <Card className="p-6 sm:p-8 bg-gradient-to-br from-cyan-500/10 via-violet-500/5 to-transparent border-cyan-500/20">
         <div className="flex items-start justify-between gap-6 flex-wrap">
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-3 flex-wrap">
-              <Badge className="bg-orange-500 hover:bg-orange-500 text-white">
+              <Badge className="bg-cyan-500 hover:bg-cyan-500 text-white">
                 <CheckCircle2 className="size-3 me-1" />
                 {t.yourBuild}
               </Badge>

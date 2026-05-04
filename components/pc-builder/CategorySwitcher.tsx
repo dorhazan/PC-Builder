@@ -21,7 +21,7 @@ export function CategorySwitcher({ value, onChange }: Props) {
         className={cn(
           "inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-all",
           value === "pc"
-            ? "bg-orange-500 text-white shadow-sm"
+            ? "bg-cyan-500 text-white shadow-sm"
             : "text-muted-foreground hover:text-foreground hover:bg-muted",
         )}
       >
@@ -34,7 +34,7 @@ export function CategorySwitcher({ value, onChange }: Props) {
         className={cn(
           "inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-all",
           value === "camera"
-            ? "bg-orange-500 text-white shadow-sm"
+            ? "bg-cyan-500 text-white shadow-sm"
             : "text-muted-foreground hover:text-foreground hover:bg-muted",
         )}
       >

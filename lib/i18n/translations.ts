@@ -74,7 +74,7 @@ export type Strings = {
 };
 
 const en: Strings = {
-  appName: "PartPicker AI",
+  appName: "TechFinder",
   heroTitle: "Build the right PC",
   heroAccent: "for what you do",
   heroDescription:
@@ -141,7 +141,7 @@ const en: Strings = {
 };
 
 const he: Strings = {
-  appName: "PartPicker AI",
+  appName: "TechFinder",
   heroTitle: "תבנה את ה-PC הנכון",
   heroAccent: "למה שאתה עושה",
   heroDescription:
@@ -208,7 +208,7 @@ const he: Strings = {
 };
 
 const es: Strings = {
-  appName: "PartPicker AI",
+  appName: "TechFinder",
   heroTitle: "Arma la PC correcta",
   heroAccent: "para lo que haces",
   heroDescription:
@@ -275,7 +275,7 @@ const es: Strings = {
 };
 
 const ru: Strings = {
-  appName: "PartPicker AI",
+  appName: "TechFinder",
   heroTitle: "Соберите правильный ПК",
   heroAccent: "для ваших задач",
   heroDescription:
@@ -342,7 +342,7 @@ const ru: Strings = {
 };
 
 const fr: Strings = {
-  appName: "PartPicker AI",
+  appName: "TechFinder",
   heroTitle: "Construisez le bon PC",
   heroAccent: "pour ce que vous faites",
   heroDescription:
@@ -409,7 +409,7 @@ const fr: Strings = {
 };
 
 const ar: Strings = {
-  appName: "PartPicker AI",
+  appName: "TechFinder",
   heroTitle: "ابنِ الحاسوب المناسب",
   heroAccent: "لاحتياجاتك",
   heroDescription:

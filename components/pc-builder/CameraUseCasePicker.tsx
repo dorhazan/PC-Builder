@@ -67,12 +67,12 @@ export function CameraUseCasePicker({ values, onChange }: Props) {
                 className={cn(
                   "relative h-full p-4 border-2 transition-all overflow-hidden",
                   active
-                    ? "border-orange-500 bg-orange-500/5 shadow-md shadow-orange-500/10"
-                    : "border-border hover:border-orange-500/50",
+                    ? "border-cyan-500 bg-cyan-500/5 shadow-md shadow-cyan-500/10"
+                    : "border-border hover:border-cyan-500/50",
                 )}
               >
                 {active && (
-                  <span className="absolute top-2 end-2 grid place-items-center size-5 rounded-full bg-orange-500 text-white">
+                  <span className="absolute top-2 end-2 grid place-items-center size-5 rounded-full bg-cyan-500 text-white">
                     <Check className="size-3" />
                   </span>
                 )}
@@ -81,8 +81,8 @@ export function CameraUseCasePicker({ values, onChange }: Props) {
                     className={cn(
                       "shrink-0 rounded-lg p-2 transition-colors",
                       active
-                        ? "bg-orange-500 text-white"
-                        : "bg-muted text-muted-foreground group-hover:bg-orange-500/10 group-hover:text-orange-500",
+                        ? "bg-cyan-500 text-white"
+                        : "bg-muted text-muted-foreground group-hover:bg-cyan-500/10 group-hover:text-cyan-500",
                     )}
                   >
                     <Icon className="size-5" />

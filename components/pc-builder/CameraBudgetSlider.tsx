@@ -25,7 +25,7 @@ export function CameraBudgetSlider({ value, onChange }: Props) {
     entry: "border-emerald-500/40 text-emerald-600 dark:text-emerald-400",
     mid: "border-sky-500/40 text-sky-600 dark:text-sky-400",
     high: "border-violet-500/40 text-violet-600 dark:text-violet-400",
-    pro: "border-orange-500/40 text-orange-600 dark:text-orange-400",
+    pro: "border-cyan-500/40 text-cyan-600 dark:text-cyan-400",
   };
 
   return (
@@ -68,7 +68,7 @@ export function CameraBudgetSlider({ value, onChange }: Props) {
               className={cn(
                 "rounded-md px-2 py-1.5 text-center transition-colors",
                 active
-                  ? "bg-orange-500/10 text-orange-700 dark:text-orange-300 font-semibold"
+                  ? "bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 font-semibold"
                   : "text-muted-foreground hover:bg-muted",
               )}
             >

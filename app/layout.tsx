@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PartPicker AI - Build the right PC for what you do",
+  title: "TechFinder - Build the right tech for what you do",
   description:
-    "Tell us your use case and budget. Get a balanced, compatible PC build with current 2026 parts and links to retailers in Israel and worldwide.",
+    "Tell us your use case and budget. Get a balanced, compatible PC build or camera kit with current 2026 parts and links to retailers in Israel and worldwide.",
 };
 
 export default function RootLayout({
@@ -27,10 +27,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      dir="ltr"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`dark ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col bg-[#070712] text-foreground">
         <I18nProvider>{children}</I18nProvider>
       </body>
     </html>

@@ -55,7 +55,7 @@ export function LanguageSwitcher() {
                   onClick={() => pick(l.code)}
                   className={cn(
                     "flex items-center gap-2 w-full px-3 py-2 text-sm transition-colors text-start",
-                    active ? "bg-orange-500/10 text-orange-600 dark:text-orange-400" : "hover:bg-muted",
+                    active ? "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400" : "hover:bg-muted",
                   )}
                 >
                   <span className="text-base">{l.flag}</span>

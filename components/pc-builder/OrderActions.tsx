@@ -80,9 +80,9 @@ export function OrderActions({ buildText, whatsappText }: Props) {
   const otherRetailers = IL_RETAILERS.filter((r) => r.id !== "tms");
 
   return (
-    <Card className="p-5 sm:p-6 space-y-5 border-orange-500/30 bg-gradient-to-br from-background to-orange-500/5">
+    <Card className="p-5 sm:p-6 space-y-5 border-cyan-500/30 bg-gradient-to-br from-background to-cyan-500/5">
       <div className="flex items-center gap-2">
-        <Store className="size-5 text-orange-500" />
+        <Store className="size-5 text-cyan-500" />
         <h3 className="text-base sm:text-lg font-semibold">{t.getThisBuild}</h3>
       </div>
 
@@ -129,7 +129,7 @@ export function OrderActions({ buildText, whatsappText }: Props) {
             <button
               key={r.id}
               onClick={() => openRetailer(r.id, r.contactUrl)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium hover:bg-orange-500/10 hover:border-orange-500/50 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium hover:bg-cyan-500/10 hover:border-cyan-500/50 transition-colors"
             >
               {r.name}
               {copied === `retailer-${r.id}` ? (
