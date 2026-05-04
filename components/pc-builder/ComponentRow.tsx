@@ -73,7 +73,7 @@ export function ComponentRow({ component }: { component: PCComponent }) {
         </div>
 
         <div className="shrink-0 text-end">
-          <div className="text-lg font-bold tabular-nums">
+          <div className="text-lg font-bold tabular-nums" dir="ltr">
             ₪{component.price.toLocaleString("en-US")}
           </div>
         </div>

@@ -4,6 +4,8 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { CameraGearRow } from "./CameraGearRow";
+import { OrderActions } from "./OrderActions";
+import { cameraToText, cameraToWhatsAppText } from "@/lib/buildText";
 import type { CameraRecommendation } from "@/types/camera";
 import { CAMERA_GEAR_TYPES } from "@/types/camera";
 import { useI18n } from "@/lib/i18n/context";
@@ -45,12 +47,17 @@ export function CameraResults({ rec }: { rec: CameraRecommendation }) {
             <div className="text-xs text-muted-foreground uppercase tracking-wider">
               {t.total}
             </div>
-            <div className="text-3xl sm:text-4xl font-bold tabular-nums">
+            <div className="text-3xl sm:text-4xl font-bold tabular-nums" dir="ltr">
               ₪{rec.totalPrice.toLocaleString("en-US")}
             </div>
           </div>
         </div>
       </Card>
+
+      <OrderActions
+        buildText={cameraToText(rec)}
+        whatsappText={cameraToWhatsAppText(rec)}
+      />
 
       <Separator />
 

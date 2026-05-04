@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { ComponentRow } from "./ComponentRow";
 import { OrderActions } from "./OrderActions";
+import { buildToText, buildToWhatsAppText } from "@/lib/buildText";
 import type { Recommendation } from "@/types/pc";
 import { COMPONENT_TYPES } from "@/types/pc";
 import { useI18n } from "@/lib/i18n/context";
@@ -48,14 +49,17 @@ export function BuildResults({ rec }: { rec: Recommendation }) {
             <div className="text-xs text-muted-foreground uppercase tracking-wider">
               {t.total}
             </div>
-            <div className="text-3xl sm:text-4xl font-bold tabular-nums">
+            <div className="text-3xl sm:text-4xl font-bold tabular-nums" dir="ltr">
               ₪{rec.totalPrice.toLocaleString("en-US")}
             </div>
           </div>
         </div>
       </Card>
 
-      <OrderActions rec={rec} />
+      <OrderActions
+        buildText={buildToText(rec)}
+        whatsappText={buildToWhatsAppText(rec)}
+      />
 
       <Separator />
 

@@ -5,8 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useI18n } from "@/lib/i18n/context";
 import { IL_RETAILERS } from "@/lib/data/vendors";
-import { buildToText, buildToWhatsAppText } from "@/lib/buildText";
-import type { Recommendation } from "@/types/pc";
 import {
   Copy,
   Check,
@@ -17,12 +15,14 @@ import {
   ExternalLink,
 } from "lucide-react";
 
-export function OrderActions({ rec }: { rec: Recommendation }) {
+type Props = {
+  buildText: string;
+  whatsappText: string;
+};
+
+export function OrderActions({ buildText, whatsappText }: Props) {
   const { t } = useI18n();
   const [copied, setCopied] = useState<string | null>(null);
-
-  const buildText = buildToText(rec);
-  const whatsappText = buildToWhatsAppText(rec);
 
   const flash = (token: string) => {
     setCopied(token);

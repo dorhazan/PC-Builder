@@ -89,12 +89,13 @@ type PickArgs = {
 
 function pickBestWithin({ type, targetPrice, minPerformance, filter }: PickArgs): CameraGear {
   const pool = poolFor(type).filter((g) => (filter ? filter(g) : true));
-  const within = pool.filter((g) => g.price <= targetPrice * 1.20 && g.performance >= minPerformance);
-  if (within.length > 0) return within.sort((a, b) => b.performance - a.performance)[0];
-  const meeting = pool.filter((g) => g.performance >= minPerformance);
-  if (meeting.length > 0) return meeting.sort((a, b) => a.price - b.price)[0];
-  const fits = pool.filter((g) => g.price <= targetPrice * 1.20);
-  if (fits.length > 0) return fits.sort((a, b) => b.performance - a.performance)[0];
+  // 1. Best within budget that also meets the use-case floor
+  const ideal = pool.filter((g) => g.price <= targetPrice * 1.20 && g.performance >= minPerformance);
+  if (ideal.length > 0) return ideal.sort((a, b) => b.performance - a.performance)[0];
+  // 2. Stay in budget, drop floor
+  const inBudget = pool.filter((g) => g.price <= targetPrice * 1.20);
+  if (inBudget.length > 0) return inBudget.sort((a, b) => b.performance - a.performance)[0];
+  // 3. Even cheapest is over budget — return cheapest
   return pool.sort((a, b) => a.price - b.price)[0];
 }
 

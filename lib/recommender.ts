@@ -70,16 +70,13 @@ type PickArgs = {
 
 function pickBestWithin({ type, targetPrice, minPerformance, filter }: PickArgs): PCComponent {
   const pool = poolFor(type).filter((c) => (filter ? filter(c) : true));
-  const within = pool.filter((c) => c.price <= targetPrice * 1.15 && c.performance >= minPerformance);
-  if (within.length > 0) {
-    return within.sort((a, b) => b.performance - a.performance)[0];
-  }
-  // fallback: cheapest meeting the performance floor
-  const meeting = pool.filter((c) => c.performance >= minPerformance);
-  if (meeting.length > 0) return meeting.sort((a, b) => a.price - b.price)[0];
-  // last resort: highest perf in pool that fits target
-  const fits = pool.filter((c) => c.price <= targetPrice * 1.15);
-  if (fits.length > 0) return fits.sort((a, b) => b.performance - a.performance)[0];
+  // 1. Best within budget that also meets the use-case floor
+  const ideal = pool.filter((c) => c.price <= targetPrice * 1.15 && c.performance >= minPerformance);
+  if (ideal.length > 0) return ideal.sort((a, b) => b.performance - a.performance)[0];
+  // 2. Stay in budget, drop the floor
+  const inBudget = pool.filter((c) => c.price <= targetPrice * 1.15);
+  if (inBudget.length > 0) return inBudget.sort((a, b) => b.performance - a.performance)[0];
+  // 3. Even cheapest is over budget — return cheapest available
   return pool.sort((a, b) => a.price - b.price)[0];
 }
 

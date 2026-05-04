@@ -33,7 +33,7 @@ export function BudgetSlider({ value, onChange }: Props) {
       <div className="flex items-baseline justify-between gap-4 flex-wrap">
         <div>
           <div className="text-3xl sm:text-4xl font-bold tabular-nums tracking-tight">
-            ₪{value.toLocaleString("en-US")}
+            <span dir="ltr" className="inline-block">₪{value.toLocaleString("en-US")}</span>
           </div>
           <div className="text-xs text-muted-foreground mt-1">{t.approxPrices}</div>
         </div>
@@ -42,17 +42,19 @@ export function BudgetSlider({ value, onChange }: Props) {
         </Badge>
       </div>
 
-      <Slider
-        min={MIN}
-        max={MAX}
-        step={STEP}
-        value={[value]}
-        onValueChange={(v) => {
-          const next = Array.isArray(v) ? v[0] : v;
-          if (typeof next === "number") onChange(next);
-        }}
-        className="cursor-pointer"
-      />
+      <div dir="ltr">
+        <Slider
+          min={MIN}
+          max={MAX}
+          step={STEP}
+          value={[value]}
+          onValueChange={(v) => {
+            const next = Array.isArray(v) ? v[0] : v;
+            if (typeof next === "number") onChange(next);
+          }}
+          className="cursor-pointer"
+        />
+      </div>
 
       <div className="grid grid-cols-4 gap-1 text-[10px] sm:text-xs">
         {TIER_ORDER.map((tk) => {
@@ -71,7 +73,7 @@ export function BudgetSlider({ value, onChange }: Props) {
               )}
             >
               <div className="font-medium">{t.tiers[tk]}</div>
-              <div className="tabular-nums opacity-70">
+              <div className="tabular-nums opacity-70" dir="ltr">
                 ₪{range.min.toLocaleString()}+
               </div>
             </button>

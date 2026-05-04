@@ -63,7 +63,7 @@ export function CameraGearRow({ gear }: { gear: CameraGear }) {
         </div>
 
         <div className="shrink-0 text-end">
-          <div className="text-lg font-bold tabular-nums">
+          <div className="text-lg font-bold tabular-nums" dir="ltr">
             ₪{gear.price.toLocaleString("en-US")}
           </div>
         </div>
