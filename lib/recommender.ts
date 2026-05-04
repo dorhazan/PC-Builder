@@ -17,7 +17,7 @@ import type {
   Recommendation,
   UseCase,
 } from "@/types/pc";
-import { BUDGET_TIER_RANGES } from "@/types/pc";
+import { BUDGET_TIER_RANGES, COMPONENT_TYPES, USE_CASE_LABELS } from "@/types/pc";
 
 type AllocationMap = Record<ComponentType, number>;
 
@@ -93,9 +93,42 @@ function recommendedPSU(gpu: PCComponent, cpu: PCComponent): number {
   return 1000;
 }
 
-export function recommend(useCase: UseCase, budget: number): Recommendation {
-  const allocations = ALLOCATIONS[useCase];
-  const floors = PERFORMANCE_FLOOR[useCase];
+function combineAllocations(useCases: UseCase[]): AllocationMap {
+  const result = Object.fromEntries(COMPONENT_TYPES.map((t) => [t, 0])) as AllocationMap;
+  for (const t of COMPONENT_TYPES) {
+    for (const uc of useCases) {
+      if (ALLOCATIONS[uc][t] > result[t]) result[t] = ALLOCATIONS[uc][t];
+    }
+  }
+  const sum = Object.values(result).reduce((a, b) => a + b, 0) || 1;
+  for (const t of COMPONENT_TYPES) result[t] = result[t] / sum;
+  return result;
+}
+
+function combineFloors(useCases: UseCase[]): Record<ComponentType, number> {
+  const result = Object.fromEntries(COMPONENT_TYPES.map((t) => [t, 0])) as Record<ComponentType, number>;
+  for (const t of COMPONENT_TYPES) {
+    for (const uc of useCases) {
+      if (PERFORMANCE_FLOOR[uc][t] > result[t]) result[t] = PERFORMANCE_FLOOR[uc][t];
+    }
+  }
+  return result;
+}
+
+function primaryUseCase(useCases: UseCase[]): UseCase {
+  // Pick the most "demanding" use case based on sum of floors
+  return useCases.slice().sort((a, b) => {
+    const sa = Object.values(PERFORMANCE_FLOOR[a]).reduce((x, y) => x + y, 0);
+    const sb = Object.values(PERFORMANCE_FLOOR[b]).reduce((x, y) => x + y, 0);
+    return sb - sa;
+  })[0];
+}
+
+export function recommend(useCases: UseCase[], budget: number): Recommendation {
+  if (useCases.length === 0) throw new Error("At least one use case is required");
+  const allocations = combineAllocations(useCases);
+  const floors = combineFloors(useCases);
+  const primary = primaryUseCase(useCases);
 
   // 1. CPU first - establishes the socket
   const cpu = pickBestWithin({
@@ -159,25 +192,33 @@ export function recommend(useCase: UseCase, budget: number): Recommendation {
   return {
     build,
     totalPrice,
-    useCase,
+    useCases,
+    primaryUseCase: primary,
     budgetTier,
-    rationale: buildRationale(build, useCase, budget),
+    rationale: buildRationale(build, useCases, primary, budget),
   };
 }
 
-function buildRationale(build: Build, useCase: UseCase, budget: number): string {
+function buildRationale(build: Build, useCases: UseCase[], primary: UseCase, budget: number): string {
   const parts: string[] = [];
   const tier = tierFromBudget(budget);
 
-  if (useCase.startsWith("gaming")) {
+  if (useCases.length > 1) {
+    const labels = useCases.map((uc) => USE_CASE_LABELS[uc].en).join(" + ");
     parts.push(
-      `For ${useCase.replace("-", " ")} the GPU is the single most important component, so we put roughly 40% of the budget into the ${build.gpu.name}.`
+      `Optimized for ${labels}. We took the most demanding requirement for each component, so this build handles all of them without bottlenecks.`
     );
-  } else if (useCase === "video-editing" || useCase === "3d-rendering") {
+  }
+
+  if (primary.startsWith("gaming")) {
     parts.push(
-      `${useCase === "video-editing" ? "Video editing" : "3D rendering"} is CPU and RAM heavy, so we spent more on the ${build.cpu.name} and a ${build.ram.specs.Capacity} kit.`
+      `The GPU is the single most important component for gaming, so we put the largest share of the budget into the ${build.gpu.name}.`
     );
-  } else if (useCase === "streaming") {
+  } else if (primary === "video-editing" || primary === "3d-rendering") {
+    parts.push(
+      `${primary === "video-editing" ? "Video editing" : "3D rendering"} is CPU and RAM heavy, so we spent more on the ${build.cpu.name} and a ${build.ram.specs.Capacity} kit.`
+    );
+  } else if (primary === "streaming") {
     parts.push(
       `Streaming needs balance: enough CPU cores for encoding next to gaming-class GPU power. The ${build.cpu.name} + ${build.gpu.name} combo handles both.`
     );
@@ -190,9 +231,9 @@ function buildRationale(build: Build, useCase: UseCase, budget: number): string 
   );
 
   if (tier === "entry") {
-    parts.push(`This is an entry build — every shekel counts. Skipped RGB, picked stock-fan case, single-tower air cooler.`);
+    parts.push(`Entry tier — every shekel counts. Skipped RGB, single-tower air cooler.`);
   } else if (tier === "enthusiast") {
-    parts.push(`Enthusiast tier — performance over budget. AIO cooling, top-tier PSU, premium board for future CPU upgrades.`);
+    parts.push(`Enthusiast tier — performance over budget. AIO cooling, top-tier PSU, premium board for future upgrades.`);
   }
 
   return parts.join(" ");

@@ -57,7 +57,8 @@ export type Build = {
 export type Recommendation = {
   build: Build;
   totalPrice: number;
-  useCase: UseCase;
+  useCases: UseCase[];
+  primaryUseCase: UseCase;
   budgetTier: BudgetTier;
   rationale: string;
 };
