@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TechFinder · PC-Builder
 
-## Getting Started
+A multilingual (6 languages) tech recommender that helps users choose **PCs, cameras, and laptops** based on budget, use case, and skill tier.
 
-First, run the development server:
+**Live:** [pcbuilder-three.vercel.app](https://pcbuilder-three.vercel.app)
+
+## What it does
+
+Pick a category, set your budget, choose what you'll use it for — the recommender returns a single, build-respecting recommendation card with order actions (WhatsApp, email, copy-to-clipboard) and links to relevant Israeli and worldwide retailers.
+
+### Categories
+
+- **PC** — full builds (CPU, GPU, RAM, storage, PSU, case) with budget-aware tiering and compatibility-aware part selection.
+- **Camera** — bodies + lenses with mount-aware compatibility logic.
+- **Laptop** — 14 laptops scored against budget + use case.
+
+## Stack
+
+- **Next.js 16** (App Router) on React 19
+- **TypeScript**
+- **Tailwind CSS 4**
+- **shadcn/ui** + **base-ui** components
+- **react-hook-form** + **zod** validation
+- **lucide-react** icons
+- Deployed on **Vercel**
+
+## Highlights
+
+- **6-language i18n** with RTL support (Hebrew, English, Russian, Arabic, French, Spanish).
+- **Scoring-based recommender** — each candidate is scored against budget, use case, and tier; the highest-scoring build wins.
+- **Whole-build order actions** — instead of per-part vendor chips, one click sends the full build to a retailer via WhatsApp/email.
+- **Futuristic dark theme** — cyan/violet accents, grid background, glow effects.
+
+## Local development
 
 ```bash
+git clone https://github.com/dorhazan/PC-Builder.git
+cd PC-Builder
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+PC-Builder/
+├── app/                # Next.js App Router pages + layout
+├── components/         # UI components (shadcn-based)
+├── lib/                # Recommender logic, i18n, data sets
+│   ├── recommender.ts        # PC builder scoring
+│   ├── cameraRecommender.ts  # Camera + lens compatibility
+│   ├── laptopRecommender.ts  # Laptop scoring
+│   ├── data/                 # Parts catalog
+│   └── i18n/                 # 6-language dictionaries
+├── types/              # TypeScript definitions
+└── public/             # Static assets
+```
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run dev      # Dev server (Next.js)
+npm run build    # Production build
+npm run start    # Run built app
+npm run lint     # ESLint
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built by [Dor Hazan](https://github.com/dorhazan).
